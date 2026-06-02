@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morangos do Amanhã - Agro Forte e Sustentável</title>
+    <style>
+        /* --- ESTILOS GERAIS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fcf8f8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- CABEÇALHO --- */
+        header {
+            background-color: #8b0000; /* Vermelho Escuro */
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #ff4d4d; /* Vermelho Vivo */
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ffcc00; /* Destaque ao passar o mouse */
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-container input {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+        }
+
+        .search-container button {
+            padding: 8px 15px;
+            background-color: #ff4d4d;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 0 4px 4px 0;
+            transition: background 0.3s;
+        }
+
+        .search-container button:hover {
+            background-color: #cc0000;
+        }
+
+        /* --- BANNER --- */
+        .banner {
+            background: linear-gradient(rgba(139, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .banner h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .banner p {
+            font-size: 20px;
+            max-width: 700px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+            margin-bottom: 25px;
+        }
+
+        .banner-btn {
+            padding: 12px 30px;
+            background-color: #ff4d4d;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(255, 77, 77, 0.4);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .banner-btn:hover {
+            transform: scale(1.05);
+            background-color: #e60000;
+        }
+
+        /* --- CONTEÚDO PRINCIPAL (SEÇÕES) --- */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            border-left: 5px solid #8b0000;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        section h2 {
+            color: #8b0000;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        /* --- SEÇÃO DO QUIZ --- */
+        .quiz-section {
+            background-color: #fff0f0;
+            border: 2px dashed #8b0000;
+            border-radius: 8px;
+            padding: 30px;
+        }
+
+        .quiz-section h2 {
+            text-align: center;
+        }
+
+        .question {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #444;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .option-btn {
+            background-color: white;
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: left;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 16px;
+        }
+
+        .option-btn:hover {
+            background-color: #ffe6e6;
+            border-color: #ff4d4d;
+        }
+
+        .option-btn.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .option-btn.wrong {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        #result {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        /* --- RODAPÉ --- */
+        footer {
+            background-color: #333;
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Morango<span>Amanhã</span></div>
+        <nav>
+            <ul>
+                <li><a href="#producao">Produção</a></li>
+                <li><a href="#manejo">Manejo Ecológico</a></li>
+                <li><a href="#tecnologia">Tecnologia</a></li>
+                <li><a href="#futuro">O Futuro</a></li>
+                <li><a href="#quiz">Quiz Sustentável</a></li>
+            </ul>
+        </nav>
+        <div class="search-container">
+            <input type="text" placeholder="Buscar no site...">
+            <button onclick="alert('Funcionalidade de busca simulada!')">Buscar</button>
+        </div>
+    </header>
+
+    <div class="banner">
+        <h1>Agro Forte: O Equilíbrio Perfeito</h1>
+        <p>Descubra como a produção intensiva de morangos caminha lado a lado com a preservação ambiental e a saúde do solo.</p>
+        <a href="#producao" class="banner-btn">Conhecer o Projeto</a>
+    </div>
+
+    <div class="container">
+
+        <section id="producao">
+            <h2>1. O Desafio da Produção de Morangos</h2>
+            <p>O morango é uma das culturas mais apreciadas do mundo, mas exige cuidados minuciosos. Historicamente associado ao uso intensivo de insumos químicos devido à sua vulnerabilidade a pragas, o grande desafio atual do setor é manter a alta produtividade atendendo à crescente demanda de mercado, sem esgotar as forças da natureza.</p>
+        </section>
+
+        <section id="manejo">
+            <h2>2. Manejo Ecológico e Conservação do Solo</h2>
+            <p>Para equilibrar a balança ambiental, produtores estão adotando o manejo integrado de pragas (MIP) e o uso de barreiras vivas. O uso de cobertura morta (mulching) orgânica ajuda a reter a umidade do solo, reduzindo drasticamente o consumo de água por irrigação e evitando a erosão da terra fértil.</p>
+        </section>
+
+        <section id="tecnologia">
+            <h2>3. Tecnologia Verde no Campo</h2>
+            <p>Sistemas modernos de gotejamento automatizado e o cultivo protegido (em estufas) permitem aplicar a quantidade exata de água e nutrientes que o morangueiro precisa. Isso elimina o desperdício, evita a contaminação de lençóis freáticos e garante frutos mais limpos, bonitos e seguros para o consumo humano.</p>
+        </section>
+
+        <section id="futuro">
+            <h2>4. O Futuro: Selo Agro Forte</h2>
+            <p>O conceito de Agro Forte prova que a rentabilidade econômica da plantação de morangos depende diretamente da saúde do ecossistema ao redor. Proteger as matas ciliares e os polinizadores naturais (como as abelhas) aumenta a qualidade da polinização dos frutos, gerando morangos maiores, mais doces e com alto valor agregado.</p>
+        </section>
+
+        <hr style="border: 0; height: 1px; background: #ddd; margin: 40px 0;">
+
+        <section id="quiz" class="quiz-section">
+            <h2>Testes seus Conhecimentos!</h2>
+            <p style="text-align: center; margin-bottom: 20px;">Será que você entendeu como funciona o equilíbrio no cultivo de morangos?</p>
+            
+            <div id="quiz-container">
+                <div class="question" id="question-text">Carregando pergunta...</div>
+                <div class="options" id="options-container">
+                    </div>
+                <div id="result"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Morangos do Amanhã - Agro Forte: Equilíbrio entre Produção e Meio Ambiente.</p>
+    </footer>
+
+    <script>
+        // Dados do Quiz
+        const quizData = [
+            {
+                question: "Qual técnica ajuda a economizar água e evitar a erosão no cultivo de morangos?",
+                answers: [
+                    { text: "Uso de defensivos químicos em excesso", correct: false },
+                    { text: "Cobertura morta (mulching) e irrigação por gotejamento", correct: true },
+                    { text: "Inundação completa dos canteiros", correct: false },
+                    { text: "Retirada de toda a vegetação nativa vizinha", correct: false }
+                ]
+            }
+        ];
+
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const resultContainer = document.getElementById('result');
+
+        function loadQuiz() {
+            const currentQuiz = quizData[0];
+            questionText.innerText = currentQuiz.question;
+            optionsContainer.innerHTML = '';
+
+            currentQuiz.answers.forEach(answer => {
+                const button = document.createElement('button');
+                button.innerText = answer.text;
+                button.classList.add('option-btn');
+                button.addEventListener('click', () => selectAnswer(button, answer.correct));
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function selectAnswer(selectedButton, isCorrect) {
+            const buttons = optionsContainer.querySelectorAll('.option-btn');
+            
+            // Desabilita todos os botões após o clique
+            buttons.forEach(button => {
+                button.disabled = true;
+            });
+
+            if (isCorrect) {
+                selectedButton.classList.add('correct');
+                resultContainer.innerHTML = "<span style='color: #28a745;'>Resposta Correta! 🍓 Parabéns por apoiar o Agro Sustentável.</span>";
+            } else {
+                selectedButton.classList.add('wrong');
+                resultContainer.innerHTML = "<span style='color: #dc3545;'>Ops, resposta errada! Releia o texto sobre Manejo e Tecnologia.</span>";
+                
+                // Mostra a alternativa certa
+                buttons.forEach(button => {
+                    // Uma verificação simples baseada no texto correto do array
+                    if(button.innerText === quizData[0].answers.find(a => a.correct).text) {
+                        button.classList.add('correct');
+                    }
+                });
+            }
+        }
+
+        // Inicializa o quiz ao carregar a página
+        window.onload = loadQuiz;
+    </script>
+</body>
+</html>
